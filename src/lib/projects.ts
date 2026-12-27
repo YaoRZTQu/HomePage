@@ -23,7 +23,7 @@ export const projects: ProjectItem[] = [
     status: "上线运行",
     stack: ["Next.js 16", "React 19", "Tailwind CSS v4", "MDX", "Shiki"],
     featured: true,
-    liveUrl: "http://timeload.top",
+    liveUrl: "https://timeload.top",
     repoUrl: "https://github.com/YaoRZTQu/HomePage",
     year: "2026",
   },

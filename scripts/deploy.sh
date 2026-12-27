@@ -57,6 +57,6 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 "${REMOTE_HOST}" "
 "
 
 echo "==> [4/4] 校验线上访问状态 ..."
-HTTP_CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 http://timeload.top/ || true)"
-echo "线上响应状态码: ${HTTP_CODE} (http://timeload.top)"
+HTTP_CODE="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 8 https://timeload.top/ 2>/dev/null || curl -s -o /dev/null -w '%{http_code}' --max-time 8 http://timeload.top/ || true)"
+echo "线上响应状态码: ${HTTP_CODE} (https://timeload.top)"
 echo "发布完成！"
