@@ -1,29 +1,28 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/blog";
-
-const siteUrl = "https://example.com";
+import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPublishedPosts().map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
+    url: `${siteConfig.url}/blog/${post.slug}`,
     lastModified: new Date(post.date),
   }));
 
   return [
     {
-      url: siteUrl,
+      url: siteConfig.url,
       lastModified: new Date(),
     },
     {
-      url: `${siteUrl}/blog`,
+      url: `${siteConfig.url}/blog`,
       lastModified: new Date(),
     },
     {
-      url: `${siteUrl}/about`,
+      url: `${siteConfig.url}/about`,
       lastModified: new Date(),
     },
     {
-      url: `${siteUrl}/projects`,
+      url: `${siteConfig.url}/projects`,
       lastModified: new Date(),
     },
     ...posts,

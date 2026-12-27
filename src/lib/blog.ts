@@ -40,6 +40,11 @@ function parseFrontmatter(data: Record<string, unknown>, slug: string): BlogFron
   };
 }
 
+function formatReadingTimeZh(minutes: number): string {
+  const rounded = Math.max(1, Math.ceil(minutes));
+  return `约 ${rounded} 分钟阅读`;
+}
+
 function getPostFiles() {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
@@ -57,11 +62,12 @@ function readPost(fileName: string): BlogPost {
   const source = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(source);
   const frontmatter = parseFrontmatter(data, slug);
+  const stats = readingTime(content);
 
   return {
     slug,
     content,
-    readingTime: readingTime(content).text,
+    readingTime: formatReadingTimeZh(stats.minutes),
     ...frontmatter,
   };
 }
@@ -80,6 +86,20 @@ export const getPostBySlug = cache((slug: string): BlogPost | null => {
   const normalizedSlug = slug.replace(/\.mdx$/, "");
   return getAllPosts().find((post) => post.slug === normalizedSlug) ?? null;
 });
+
+export const getAdjacentPosts = cache(
+  (slug: string): { prev: BlogPost | null; next: BlogPost | null } => {
+    const posts = getPublishedPosts();
+    const index = posts.findIndex((post) => post.slug === slug);
+    if (index === -1) {
+      return { prev: null, next: null };
+    }
+    return {
+      prev: posts[index + 1] ?? null,
+      next: posts[index - 1] ?? null,
+    };
+  },
+);
 
 export const getAllTags = cache((): string[] => {
   return Array.from(new Set(getPublishedPosts().flatMap((post) => post.tags))).sort((a, b) =>

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "new-post": "bash scripts/new-post.sh",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -17,6 +19,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "reading-time": "^1.5.0",
+    "shiki": "^4.8.2",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
